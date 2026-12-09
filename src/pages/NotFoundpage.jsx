@@ -2,7 +2,7 @@ import { Link } from "react-router";
 import { IoReturnUpBack } from "react-icons/io5";
 import ScrollFadeIn from "../components/ScrollFadeIn";
 
-function NotFoundpage() {
+function NotFoundPage() {
 
     return (
         <ScrollFadeIn>
@@ -22,4 +22,4 @@ function NotFoundpage() {
     )
 }
 
-export default NotFoundpage;
+export default NotFoundPage;
