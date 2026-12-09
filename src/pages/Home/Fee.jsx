@@ -1,28 +1,12 @@
 import { TiTick } from "react-icons/ti";
 import ScrollFadeIn from "../../components/ScrollFadeIn";
 import { generateTextTemplate } from "../../utils/generateTextTemplate";
+import { useContext } from "react";
+import { ThemeContext } from "../../context/ThemeContext";
+import { packageTypes } from "../../data/packageTypes";
 
 export const Fee = ({ service }) => {
-  const packageType = [
-    {
-      type: "Paket Standar",
-      price: "400rb",
-      desc: "Jasa sedot wc standar per tangki untuk perumahan.",
-      services: ["Sedot WC rumah", "Selang hingga 50m"],
-    },
-    {
-      type: "Paket Lengkap",
-      price: "800-950rb",
-      desc: "Pengecekan saluran mampet, sedot WC, hingga kuras septic tank, semua masalah langsung selesai.",
-      services: ["Cek saluran mampet", "Sedot tinja", "Kuras septic tank"],
-    },
-    {
-      type: "Paket Khusus",
-      price: "Kustom",
-      desc: "Cocok untuk industri dan komersil yang memiliki masalah tersendiri",
-      services: ["Kontrak maintenance rutin", "Kapasitas besar"],
-    },
-  ];
+  const {theme} = useContext(ThemeContext);
 
   return (
     <ScrollFadeIn>
@@ -56,14 +40,15 @@ export const Fee = ({ service }) => {
           )}
         </div>
         <div className="fee-bottom grid grid-cols-1 gap-8 md:grid-cols-3 mt-12">
-          {packageType.map((pack, index) => {
+          {packageTypes.map((pack, index) => {
             const textTemplate = `Halo KohLiu saya mau pesan ${pack.type} dong 😊`;
             const encodedText = generateTextTemplate(textTemplate);
 
             if (index === 1 && pack.type === "Paket Lengkap") {
               return (
                 <div
-                  className={`card-package-${index + 1} p-8 box-border border border-gray-300 rounded-lg shadow-2xs transition duration-500 ease-out cursor-pointer bg-primary text-white scale-105 group`}
+                  key={`Fee-${index+1}`}
+                  className={`card-package-${index + 1} ${theme === 'dark' && 'border-0'} p-8 box-border border border-gray-300 rounded-lg shadow-2xs transition duration-500 ease-out cursor-pointer bg-primary text-white scale-105 group`}
                 >
                   <h1 className="text-5xl font-bold">{pack.price}</h1>
                   <div className="package-information flex flex-col gap-y-6 mt-5">
@@ -95,7 +80,8 @@ export const Fee = ({ service }) => {
             }
             return (
               <div
-                className={`card-package-${index + 1} p-8 box-border border border-gray-300 rounded-lg shadow-2xs transition duration-500 ease-out cursor-pointer hover:bg-primary hover:text-white group`}
+                key={`Fee-${index+1}`}
+                className={`card-package-${index + 1} ${theme === 'dark' && 'bg-white text-black border-0'} p-8 box-border border border-gray-300 rounded-lg shadow-2xs transition duration-500 ease-out cursor-pointer hover:bg-primary hover:text-white group`}
               >
                 <h1 className="text-3xl">{pack.price}</h1>
                 <div className="package-information flex flex-col gap-y-6 mt-5">

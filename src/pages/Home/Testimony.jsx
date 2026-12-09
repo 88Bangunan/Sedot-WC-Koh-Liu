@@ -1,34 +1,14 @@
 import { FaArrowLeft, FaArrowRight } from "react-icons/fa";
 import ScrollFadeIn from "../../components/ScrollFadeIn";
-import { useEffect, useState } from "react";
+import { useContext, useEffect, useState } from "react";
+import { ThemeContext } from "../../context/ThemeContext";
+import { testimonyData } from "../../data/testimony";
 
 export const Testimony = () => {
-  const [testimonyLists, setTestimonyLists] = useState([
-    {
-      name: "Andrew",
-      text: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores est laborum, aut incidunt quisquam nisi velit, vel officiis quas fuga ex, explicabo labore obcaecati? Excepturi quasi sunt aut? Nulla, deleniti!",
-    },
-    {
-      name: "Vegen",
-      text: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores est laborum, aut incidunt quisquam nisi velit, vel officiis quas fuga ex, explicabo labore obcaecati? Excepturi quasi sunt aut? Nulla, deleniti!",
-    },
-    {
-      name: "Steven",
-      text: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores est laborum, aut incidunt quisquam nisi velit, vel officiis quas fuga ex, explicabo labore obcaecati? Excepturi quasi sunt aut? Nulla, deleniti!",
-    },
-    {
-      name: "Justin",
-      text: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores est laborum, aut incidunt quisquam nisi velit, vel officiis quas fuga ex, explicabo labore obcaecati? Excepturi quasi sunt aut? Nulla, deleniti!",
-    },
-    {
-      name: "Ricky",
-      text: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores est laborum, aut incidunt quisquam nisi velit, vel officiis quas fuga ex, explicabo labore obcaecati? Excepturi quasi sunt aut? Nulla, deleniti!",
-    },
-    {
-      name: "Raynn",
-      text: "Lorem ipsum dolor, sit amet consectetur adipisicing elit. Asperiores est laborum, aut incidunt quisquam nisi velit, vel officiis quas fuga ex, explicabo labore obcaecati? Excepturi quasi sunt aut? Nulla, deleniti!",
-    },
-  ]);
+
+  const {theme} = useContext(ThemeContext);
+
+  const [testimonyLists, setTestimonyLists] = useState(testimonyData);
 
   const [testimonyPerSlides, setTestimonyPerSlides] = useState(1);
   const [activeReviewIndex, setActiveReviewIndex] = useState(0);
@@ -130,7 +110,7 @@ export const Testimony = () => {
                     {slide.map((testimony, index) => (
                       <div
                         key={index}
-                        className="border border-gray-300 rounded-lg py-5 px-8 box-border"
+                        className={`${theme=='dark' && 'bg-white text-black'} border border-gray-300 rounded-lg py-5 px-8 box-border`}
                       >
                         <h1 className="text-primary text-xl font-semibold">
                           {testimony.name}

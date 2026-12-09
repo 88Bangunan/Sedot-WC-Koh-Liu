@@ -9,6 +9,8 @@
   --animate-slideDown: slideDown .5s ease-out forwards;
   --font-display: "Space Grotesk", sans-serif;
   --animate-pingGentle: pingSmall 1s cubic-bezier(0,0,0.2,1) infinite;
+  --animate-slideUp: slideUp .5s ease-out forwards;
+  --animate-slideDown: slideDown .5s ease-out forwards;
 
   @keyframes fadeInSlideDown {
     0% {
@@ -36,6 +38,33 @@
     to{
       transform: translateY(0);
       opacity: 1;
+    }
+  }
+
+  @keyframes slideDown {
+    0% {
+      transform: translateY(0%);
+      opacity: 0;
+      display: hidden;
+    }
+    100% {
+      transform: translateY(10%);
+      opacity: 1;
+      display: block;
+    }
+  }
+  
+  @keyframes slideUp {
+    0% {
+      opacity: 1;
+      transform: translateY(10%);
+      display: block;
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(0%);
+      display: hidden;
+      
     }
   }
 

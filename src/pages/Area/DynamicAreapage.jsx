@@ -27,17 +27,6 @@ function DynamicAreaPage({
       <OrderButton />
       {/* Order Button WA Ends */}
 
-      {/* Navbar Starts */}
-      <Navbar
-        responsiveNav={responsiveNav}
-        setResponsiveNav={setResponsiveNav}
-        serviceDropdown={serviceDropdown}
-        setServiceDropdown={setServiceDropdown}
-        areaDropdown={areaDropdown}
-        setAreaDropdown={setAreaDropdown}
-      />
-      {/* Navbar Ends */}
-
       {/* Hero Starts */}
       <Hero formattedCity={formattedCity} />
       {/* Hero Ends */}
@@ -54,9 +43,6 @@ function DynamicAreaPage({
       <Contact />
       {/* Contact Ends */}
 
-      {/* Footer Starts */}
-      <Footer />
-      {/* Footer Ends */}
     </>
   );
 }

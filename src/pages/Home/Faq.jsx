@@ -1,8 +1,11 @@
-import { useState } from "react";
+import { useContext, useState } from "react";
 import ScrollFadeIn from "../../components/ScrollFadeIn";
 import { FaMinus, FaPlus } from "react-icons/fa";
+import { ThemeContext } from "../../context/ThemeContext";
 
 export const Faq = () => {
+  const {theme} = useContext(ThemeContext);
+
   const [faq, setFaq] = useState({
     price: false,
     emergency: false,
@@ -50,14 +53,14 @@ export const Faq = () => {
         </div>
         <div className="faq-bottom mt-8">
           <div
-            className="p-2 box-border flex items-center gap-x-2 border border-gray-300 cursor-pointer"
+            className={`${theme === 'dark' && 'bg-transparent text-white'} p-2 box-border flex items-center gap-x-2 border border-gray-300 cursor-pointer`}
             onClick={handleFaqPrice}
           >
             {faq.price ? <FaMinus /> : <FaPlus />}
             <h3>Berapa harga jasa sedot WC ?</h3>
           </div>
           {faq.price && (
-            <div className="animate-slideDown text-sm p-2 box-border flex items-center gap-x-2 border border-gray-300">
+            <div className={`${theme === 'dark' && 'bg-transparent text-white'} animate-slideDown text-sm p-2 box-border flex items-center gap-x-2 border border-gray-300`}>
               <p>
                 Harga menyesuaikan kondisi di lapangan. Silakan hubungi kami
                 untuk estimasi, gratis !{" "}
@@ -65,26 +68,26 @@ export const Faq = () => {
             </div>
           )}
           <div
-            className="p-2 box-border flex items-center gap-x-2 border border-gray-300 cursor-pointer"
+            className={`${theme === 'dark' && 'bg-transparent text-white'} p-2 box-border flex items-center gap-x-2 border border-gray-300 cursor-pointer`}
             onClick={handleFaqEmergency}
           >
             {faq.emergency ? <FaMinus /> : <FaPlus />}
             <h3>Apakah melayani darurat malam hari ?</h3>
           </div>
           {faq.emergency && (
-            <div className="animate-slideDown text-sm p-2 box-border flex items-center gap-x-2 border border-gray-300">
+            <div className={`${theme === 'dark' && 'bg-transparent text-white'} animate-slideDown text-sm p-2 box-border flex items-center gap-x-2 border border-gray-300`}>
               <p>Ya, kami siap melayani 24 jam</p>
             </div>
           )}
           <div
-            className="p-2 box-border flex items-center gap-x-2 border border-gray-300 cursor-pointer"
+            className={`${theme === 'dark' && 'bg-transparent text-white'} p-2 box-border flex items-center gap-x-2 border border-gray-300 cursor-pointer`}
             onClick={handleFaqStink}
           >
             {faq.stink ? <FaMinus /> : <FaPlus />}
             <h3>Apakah prosesnya kotor dan bau ?</h3>
           </div>
           {faq.stink && (
-            <div className="animate-slideDown text-sm p-2 box-border flex items-center gap-x-2 border border-gray-300">
+            <div className={`${theme === 'dark' && 'bg-transparent text-white'} animate-slideDown text-sm p-2 box-border flex items-center gap-x-2 border border-gray-300`}>
               <p>
                 Tidak. Kami menggunakan peralatan modern dan proses yang bersih.
               </p>

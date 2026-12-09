@@ -1,3 +1,4 @@
+import { FaWhatsapp } from "react-icons/fa";
 import ScrollFadeIn from "../../components/ScrollFadeIn";
 import { generateTextTemplate } from "../../utils/generateTextTemplate";
 
@@ -36,8 +37,9 @@ export const Contact = ({ service }) => {
             </p>
 
             <a href={`https://wa.me/6282117058812?text=${encodedText}`} target="_blank">
-                <button className="w-2/4 bg-primary text-white font-semibold p-2 box-border rounded-lg transition duration-500 ease-in cursor-pointer hover:shadow-xl">
-                Nomor <span className="capitalize">{service}</span>
+                <button className="w-2/4 bg-green-500 text-white font-semibold p-3 box-border rounded-lg transition duration-500 ease-in cursor-pointer hover:shadow-xl flex items-center gap-x-2 justify-center">
+                <FaWhatsapp className="text-white font-semibold text-2xl" />
+                {service ? (<span className="capitalize">{service}</span>) : "Hubungi Sekarang"}
                 </button>
             </a>
           </div>
