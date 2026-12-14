@@ -6,7 +6,7 @@ export const HeroAbout = () => {
   const encodedText = generateTextTemplate(textTemplate);
 
   return (
-    <div className="hero-container h-140 lg:h-170 relative mt-30">
+    <div className="hero-container h-140 lg:h-190 relative mt-30">
       <img
         className="w-full h-full object-cover"
         src="/img/worker-image.jpeg"

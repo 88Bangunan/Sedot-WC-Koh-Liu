@@ -10,7 +10,7 @@ export const Hero = ({service, formattedCity}) => {
         textTemplate = `Hallo KohLiu, saya ingin bertanya-tanya soal layanan ${service}`;
         encodedText = generateTextTemplate(textTemplate)
         return (
-          <div className="h-140 lg:h-170 relative mt-30">
+          <div className="h-140 lg:h-190 relative mt-30">
             <div className="absolute top-1/4 sm:top-1/5 md:top-1/6 left-1/15 right-1/8 z-1 sm:left-1/10 sm:right-1/10 md:left-1/20 lg:left-1/25 lg:right-1/4 xl:right-1/2 xl:top-1/4">
               <div className="flex flex-col gap-y-10 animate-fadeOutSwipeUp selection:bg-primary">
                 <div className="text-shadow-2xs">
