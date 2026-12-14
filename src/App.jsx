@@ -7,7 +7,7 @@ import Areapage from "./pages/Area/Areapage";
 import DynamicAreaPage from "./pages/Area/DynamicAreapage";
 import { useState } from "react";
 import DynamicServicepage from "./pages/Service/DynamicServicepage";
-import NotFoundpage from "./pages/NotFoundPage";
+import NotFoundPage from "./pages/NotFoundPage";
 import MainLayout from "./layouts/MainLayout";
 
 function App() {
@@ -71,7 +71,7 @@ function App() {
         <Route
           path="*"
           element={
-            <NotFoundpage
+            <NotFoundPage
               responsiveNav={responsiveNav}
               setResponsiveNav={setResponsiveNav}
               serviceDropdown={serviceDropdown}
